@@ -135,14 +135,13 @@ export const ReviewCodeView = forwardRef<ReviewCodeViewHandle, ReviewCodeViewPro
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-hidden">
+        <div className="min-h-0 flex-1">
           <CodeView
             ref={codeViewRef}
             items={items}
             options={options}
             onScroll={handleScroll}
-            className="h-full"
-            style={{ height: '100%' }}
+            className="h-full min-h-0 overflow-x-hidden overflow-y-auto"
           />
         </div>
       </div>

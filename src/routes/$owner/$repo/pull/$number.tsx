@@ -27,8 +27,8 @@ function PullReviewPage() {
   const payload = Route.useLoaderData()
 
   return (
-    <div className="flex h-screen min-h-0 flex-col">
-      <nav className="flex items-center gap-4 border-b border-zinc-800 px-4 py-2 text-sm text-zinc-400">
+    <div className="flex h-full min-h-0 flex-col">
+      <nav className="flex shrink-0 items-center gap-4 border-b border-zinc-800 px-4 py-2 text-sm text-zinc-400">
         <Link to="/" className="transition hover:text-zinc-200">
           Home
         </Link>
@@ -38,7 +38,9 @@ function PullReviewPage() {
       </nav>
       <div className="min-h-0 flex-1">
         <ClientOnly fallback={<ReviewLoading />}>
-          <PrReviewSurface payload={payload} />
+          <div className="h-full min-h-0">
+            <PrReviewSurface payload={payload} />
+          </div>
         </ClientOnly>
       </div>
     </div>

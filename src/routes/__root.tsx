@@ -34,8 +34,8 @@ function RootLayout() {
       <head>
         <HeadContent />
       </head>
-      <body className="min-h-screen bg-zinc-950 text-zinc-100 antialiased">
-        <header className="flex items-center justify-between border-b border-zinc-800 px-6 py-3">
+      <body className="flex min-h-screen flex-col overflow-hidden bg-zinc-950 text-zinc-100 antialiased">
+        <header className="flex shrink-0 items-center justify-between border-b border-zinc-800 px-6 py-3">
           <Link to="/" className="text-sm font-semibold tracking-wide text-zinc-100">
             PR Diff Viewer
           </Link>
@@ -46,7 +46,9 @@ function RootLayout() {
             Settings
           </Link>
         </header>
-        <Outlet />
+        <main className="min-h-0 flex-1">
+          <Outlet />
+        </main>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

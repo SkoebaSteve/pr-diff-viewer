@@ -47,10 +47,10 @@ export function ChangedFilesTree({
       <div className="border-b border-zinc-800 px-3 py-2 text-xs font-medium uppercase tracking-wide text-zinc-500">
         Changed files ({paths.length})
       </div>
-      <div className="min-h-0 flex-1 overflow-hidden">
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
         <FileTree
           model={model}
-          className="h-full"
+          className="h-full min-h-0"
           style={{ height: '100%', minHeight: 0 }}
         />
       </div>
