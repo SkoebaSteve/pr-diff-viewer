@@ -20,6 +20,16 @@ export interface PullRequestMetadata {
   changedFiles: number
 }
 
+export interface PullRequestListEntry {
+  owner: string
+  repo: string
+  number: number
+  title: string
+  authorLogin: string
+  htmlUrl: string
+  updatedAt: string
+}
+
 export interface PullRequestReviewPayload {
   metadata: PullRequestMetadata
   rawDiff: string

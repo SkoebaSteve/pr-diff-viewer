@@ -1,19 +1,50 @@
 import { useState } from 'react'
-import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
+import { ClientOnly, Link, createFileRoute, useNavigate } from '@tanstack/react-router'
+import { RecentPrSection } from '#/components/RecentPrSection'
+import { ReviewQueueSection } from '#/components/ReviewQueueSection'
 import {
   parsePullRequestUrl,
   pullRequestPath,
 } from '#/lib/github/parse-pr-url'
+import { listReviewQueuePullRequests } from '#/server/home'
 import { getTokenStatus } from '#/server/token'
 
 export const Route = createFileRoute('/')({
-  loader: async () => getTokenStatus(),
+  loader: async () => {
+    const tokenStatus = await getTokenStatus()
+
+    if (!tokenStatus.configured) {
+      return {
+        tokenStatus,
+        reviewQueue: null,
+        reviewQueueError: null,
+      }
+    }
+
+    try {
+      const reviewQueue = await listReviewQueuePullRequests()
+      return {
+        tokenStatus,
+        reviewQueue,
+        reviewQueueError: null,
+      }
+    } catch (error) {
+      return {
+        tokenStatus,
+        reviewQueue: [],
+        reviewQueueError:
+          error instanceof Error
+            ? error.message
+            : 'Failed to load pull requests awaiting your review.',
+      }
+    }
+  },
   component: HomePage,
 })
 
 function HomePage() {
   const navigate = useNavigate()
-  const tokenStatus = Route.useLoaderData()
+  const { tokenStatus, reviewQueue, reviewQueueError } = Route.useLoaderData()
   const [prInput, setPrInput] = useState('')
   const [error, setError] = useState<string | null>(null)
 
@@ -31,7 +62,7 @@ function HomePage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-3xl flex-col justify-center px-6 py-12">
+    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-3xl flex-col px-6 py-12">
       <div className="space-y-3">
         <h1 className="text-3xl font-semibold text-zinc-50">PR Diff Viewer</h1>
         <p className="text-zinc-400">
@@ -46,7 +77,7 @@ function HomePage() {
           <Link to="/settings" className="underline">
             Settings
           </Link>{' '}
-          before opening private pull requests.
+          before opening private pull requests or loading your review queue.
         </p>
       ) : null}
 
@@ -76,6 +107,19 @@ function HomePage() {
           Open review
         </button>
       </form>
+
+      <div className="mt-10 space-y-10">
+        {tokenStatus.configured && reviewQueue != null ? (
+          <ReviewQueueSection
+            pullRequests={reviewQueue}
+            errorMessage={reviewQueueError}
+          />
+        ) : null}
+
+        <ClientOnly>
+          <RecentPrSection />
+        </ClientOnly>
+      </div>
     </div>
   )
 }
