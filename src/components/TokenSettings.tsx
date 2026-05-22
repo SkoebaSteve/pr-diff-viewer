@@ -14,8 +14,8 @@ export function TokenSettings() {
   const [login, setLogin] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
-  const [testOwner, setTestOwner] = useState('qonto-private')
-  const [testRepo, setTestRepo] = useState('qonto-web')
+  const [testOwner, setTestOwner] = useState('my-org')
+  const [testRepo, setTestRepo] = useState('my-repo')
   const [accessResult, setAccessResult] = useState<string | null>(null)
   const [isTestingAccess, setIsTestingAccess] = useState(false)
 
@@ -124,7 +124,7 @@ export function TokenSettings() {
           <li>
             <span className="text-zinc-300">Resource owner</span>: pick the
             organization that owns the repo, for example{' '}
-            <code className="text-zinc-300">qonto-private</code>. Do not use
+            <code className="text-zinc-300">my-org</code>. Do not use
             your personal account as the owner if the pull requests live in the
             org — otherwise private org repos return 404.
           </li>
@@ -132,7 +132,7 @@ export function TokenSettings() {
             <span className="text-zinc-300">Repository access</span>: choose{' '}
             <span className="text-zinc-300">Only select repositories</span>,
             then add every repo you want to review (at minimum{' '}
-            <code className="text-zinc-300">qonto-private/qonto-web</code>).
+            <code className="text-zinc-300">my-org/my-repo</code>).
           </li>
           <li>
             <span className="text-zinc-300">Repository permissions</span> (under
@@ -166,13 +166,13 @@ export function TokenSettings() {
           <li>
             If your organization uses SSO, open the token on GitHub and click{' '}
             <span className="text-zinc-300">Configure SSO</span> → Authorize for{' '}
-            <code className="text-zinc-300">qonto-private</code> before testing.
+            <code className="text-zinc-300">my-org</code> before testing.
           </li>
         </ol>
         <p className="text-xs text-zinc-500">
           Your token should look like the example: resource owner{' '}
-          <code className="text-zinc-400">qonto-private</code>, selected repo{' '}
-          <code className="text-zinc-400">qonto-web</code>, Contents + Pull
+          <code className="text-zinc-400">my-org</code>, selected repo{' '}
+          <code className="text-zinc-400">my-repo</code>, Contents + Pull
           requests + Metadata (and ideally Issues) set to Read-only.
         </p>
       </div>

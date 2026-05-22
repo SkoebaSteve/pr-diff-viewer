@@ -10,12 +10,12 @@ import {
 import type { PullRequestMetadata } from '#/lib/github/types'
 
 const metadata: PullRequestMetadata = {
-  owner: 'qonto-private',
-  repo: 'qonto-web',
+  owner: 'example-org',
+  repo: 'example-repo',
   number: 42,
   title: 'Example PR',
   authorLogin: 'reviewer',
-  htmlUrl: 'https://github.com/qonto-private/qonto-web/pull/42',
+  htmlUrl: 'https://github.com/example-org/example-repo/pull/42',
   baseBranch: 'master',
   headBranch: 'feature',
   baseSha: 'abc1234',
@@ -35,8 +35,8 @@ describe('recent PR storage', () => {
 
     expect(readRecentPullRequests()).toEqual([
       expect.objectContaining({
-        owner: 'qonto-private',
-        repo: 'qonto-web',
+        owner: 'example-org',
+        repo: 'example-repo',
         number: 42,
         title: 'Example PR',
       }),

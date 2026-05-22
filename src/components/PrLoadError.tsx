@@ -35,7 +35,7 @@ export function PrLoadError({ error, owner, repo, number }: PrLoadErrorProps) {
 
       {status === 404 ? (
         <div className="space-y-2 text-sm text-zinc-400">
-          <p className="font-medium text-zinc-300">For private Qonto repos:</p>
+          <p className="font-medium text-zinc-300">For private repositories:</p>
           <ul className="list-disc space-y-1 pl-5">
             <li>
               Fine-grained PAT resource owner must include{' '}
