@@ -23,7 +23,7 @@ export function ChangedFilesTree({
       search: true,
       stickyFolders: true,
       density: 'compact' as const,
-      initialExpansion: 'closed' as const,
+      initialExpansion: 'open' as const,
       onSelectionChange: (selectedPaths: readonly string[]) => {
         const nextPath = selectedPaths.at(-1)
         if (nextPath) {
