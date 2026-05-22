@@ -1,7 +1,10 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { PullRequestReviewPayload } from '#/lib/github/types'
 import { parsePullRequestDiff } from '#/lib/diff/parse-pull-request-diff'
-import { buildPullRequestReviewModel } from '#/lib/diff/build-review-model'
+import {
+  buildPullRequestReviewModel,
+  findReviewFileEntryByPath,
+} from '#/lib/diff/build-review-model'
 import { PrMetadataHeader } from '#/components/PrMetadataHeader'
 import { ChangedFilesTree } from '#/components/ChangedFilesTree'
 import {
@@ -31,18 +34,15 @@ export function PrReviewSurface({ payload }: PrReviewSurfaceProps) {
     )
   }, [activeItemId, reviewModel.fileEntries])
 
-  const handleFileSelect = useCallback(
-    (path: string) => {
-      const entry = reviewModel.fileEntries.find((item) => item.path === path)
-      if (!entry) {
-        return
-      }
+  const handleFileSelect = useCallback((path: string) => {
+    const entry = findReviewFileEntryByPath(reviewModel.fileEntries, path)
+    if (!entry) {
+      return
+    }
 
-      setActiveItemId(entry.id)
-      codeViewRef.current?.scrollToItem(entry.id)
-    },
-    [reviewModel.fileEntries],
-  )
+    setActiveItemId(entry.id)
+    codeViewRef.current?.scrollToItem(entry.id)
+  }, [reviewModel.fileEntries])
 
   if (reviewModel.fileEntries.length === 0) {
     return (

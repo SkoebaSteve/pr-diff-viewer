@@ -52,6 +52,19 @@ export function createReviewFileId(path: string, index: number): string {
   return `diff:${index}:${path}`
 }
 
+export function findReviewFileEntryByPath(
+  fileEntries: ReviewFileEntry[],
+  path: string,
+): ReviewFileEntry | undefined {
+  const directMatch = fileEntries.find((entry) => entry.path === path)
+  if (directMatch) {
+    return directMatch
+  }
+
+  const normalizedPath = path.startsWith('f::') ? path.slice(3) : path
+  return fileEntries.find((entry) => entry.path === normalizedPath)
+}
+
 function mapChangeTypeToGitStatus(type: ChangeTypes): GitStatus {
   switch (type) {
     case 'new':

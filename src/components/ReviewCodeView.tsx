@@ -1,5 +1,9 @@
 import { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { DEFAULT_THEMES } from '@pierre/diffs'
+import {
+  DEFAULT_CODE_VIEW_FILE_METRICS,
+  DEFAULT_CODE_VIEW_LAYOUT,
+  DEFAULT_THEMES,
+} from '@pierre/diffs'
 import {
   CodeView,
   type CodeViewDiffItem,
@@ -19,10 +23,10 @@ interface ReviewCodeViewProps {
   onActiveItemChange: (itemId: string) => void
 }
 
-const HEADER_HEIGHT = 52
-const LINE_HEIGHT = 20
-const ITEM_GAP = 12
-const VIEWPORT_PADDING = 8
+const HEADER_HEIGHT = DEFAULT_CODE_VIEW_FILE_METRICS.diffHeaderHeight
+const LINE_HEIGHT = DEFAULT_CODE_VIEW_FILE_METRICS.lineHeight
+const ITEM_GAP = DEFAULT_CODE_VIEW_LAYOUT.gap
+const VIEWPORT_PADDING = DEFAULT_CODE_VIEW_LAYOUT.paddingTop
 
 function resolveActiveItemId(
   scrollTop: number,
@@ -60,7 +64,12 @@ export const ReviewCodeView = forwardRef<ReviewCodeViewHandle, ReviewCodeViewPro
 
     useImperativeHandle(ref, () => ({
       scrollToItem: (itemId: string) => {
-        codeViewRef.current?.scrollTo({ id: itemId })
+        codeViewRef.current?.scrollTo({
+          type: 'item',
+          id: itemId,
+          align: 'start',
+          behavior: 'instant',
+        })
       },
     }))
 
@@ -72,6 +81,7 @@ export const ReviewCodeView = forwardRef<ReviewCodeViewHandle, ReviewCodeViewPro
         overflow: 'scroll' as const,
         stickyHeaders: true,
         enableLineSelection: true,
+        itemMetrics: DEFAULT_CODE_VIEW_FILE_METRICS,
         layout: { paddingTop: VIEWPORT_PADDING, paddingBottom: 24, gap: ITEM_GAP },
       }),
       [diffStyle, themeType],
