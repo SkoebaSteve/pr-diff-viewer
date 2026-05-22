@@ -33,7 +33,7 @@ export async function fetchPullRequestReview(
 
   let rawDiff = assemblePullRequestDiff(files)
 
-  if (rawDiff.trim().length === 0) {
+  if (metadata.changedFiles > files.length || rawDiff.trim().length === 0) {
     rawDiff = await fetchPullRequestDiff(token, coordinates)
   }
 
@@ -166,7 +166,9 @@ async function githubFetch(
 ): Promise<Response> {
   const headers = new Headers(init.headers)
   headers.set('Authorization', `Bearer ${token}`)
-  headers.set('Accept', 'application/vnd.github+json')
+  if (!headers.has('Accept')) {
+    headers.set('Accept', 'application/vnd.github+json')
+  }
   headers.set('X-GitHub-Api-Version', '2022-11-28')
 
   return fetch(`${GITHUB_API}${path}`, {
