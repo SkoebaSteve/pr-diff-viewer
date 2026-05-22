@@ -92,10 +92,88 @@ export function TokenSettings() {
       <div>
         <h1 className="text-2xl font-semibold text-zinc-100">GitHub token</h1>
         <p className="mt-2 text-sm text-zinc-400">
-          Store a fine-grained personal access token in your OS keychain. It
-          needs **Pull requests (Read)** and **Contents (Read)** on the target
-          org/repo. Contents is required for patch text; pull requests alone only
-          returns file metadata.
+          The app stores a fine-grained personal access token in your OS
+          keychain. The server uses it to load private pull requests and your
+          review queue. Nothing is sent to a third party besides GitHub.
+        </p>
+      </div>
+
+      <div className="space-y-4 rounded-lg border border-zinc-800 bg-zinc-900/60 p-4 text-sm text-zinc-300">
+        <h2 className="font-medium text-zinc-100">
+          Create a fine-grained PAT on GitHub
+        </h2>
+        <ol className="list-decimal space-y-3 pl-5 text-zinc-400">
+          <li>
+            Open{' '}
+            <a
+              href="https://github.com/settings/personal-access-tokens"
+              target="_blank"
+              rel="noreferrer"
+              className="text-sky-400 underline decoration-sky-400/40 underline-offset-2 hover:text-sky-300"
+            >
+              GitHub → Settings → Developer settings → Personal access tokens
+            </a>
+            . Under <span className="text-zinc-300">Fine-grained tokens</span>,
+            choose <span className="text-zinc-300">Generate new token</span>.
+          </li>
+          <li>
+            <span className="text-zinc-300">Token name</span>: anything you
+            recognize (for example <code className="text-zinc-300">PR Diff Viewer</code>
+            ). Set an expiration you are comfortable with.
+          </li>
+          <li>
+            <span className="text-zinc-300">Resource owner</span>: pick the
+            organization that owns the repo, for example{' '}
+            <code className="text-zinc-300">qonto-private</code>. Do not use
+            your personal account as the owner if the pull requests live in the
+            org — otherwise private org repos return 404.
+          </li>
+          <li>
+            <span className="text-zinc-300">Repository access</span>: choose{' '}
+            <span className="text-zinc-300">Only select repositories</span>,
+            then add every repo you want to review (at minimum{' '}
+            <code className="text-zinc-300">qonto-private/qonto-web</code>).
+          </li>
+          <li>
+            <span className="text-zinc-300">Repository permissions</span> (under
+            the Repositories permissions tab):
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              <li>
+                <span className="text-zinc-300">Contents</span>: Read-only —
+                required so GitHub returns patch text. Without this, the diff
+                stays empty even when pull requests load.
+              </li>
+              <li>
+                <span className="text-zinc-300">Pull requests</span>: Read-only
+                — metadata and file list for a PR.
+              </li>
+              <li>
+                <span className="text-zinc-300">Metadata</span>: Read-only
+                (GitHub marks this as required).
+              </li>
+              <li>
+                <span className="text-zinc-300">Issues</span>: Read-only —
+                recommended so the home page can load pull requests awaiting
+                your review via the GitHub search API.
+              </li>
+            </ul>
+          </li>
+          <li>
+            Click <span className="text-zinc-300">Generate token</span>, copy
+            the token once (it starts with <code className="text-zinc-300">github_pat_</code>
+            ), then paste it below and save.
+          </li>
+          <li>
+            If your organization uses SSO, open the token on GitHub and click{' '}
+            <span className="text-zinc-300">Configure SSO</span> → Authorize for{' '}
+            <code className="text-zinc-300">qonto-private</code> before testing.
+          </li>
+        </ol>
+        <p className="text-xs text-zinc-500">
+          Your token should look like the example: resource owner{' '}
+          <code className="text-zinc-400">qonto-private</code>, selected repo{' '}
+          <code className="text-zinc-400">qonto-web</code>, Contents + Pull
+          requests + Metadata (and ideally Issues) set to Read-only.
         </p>
       </div>
 

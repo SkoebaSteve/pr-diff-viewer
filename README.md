@@ -21,11 +21,15 @@ pnpm dev
 
 Open http://localhost:3000, add a fine-grained PAT under **Settings**, then open a PR URL.
 
-**Required PAT permissions** (resource owner must be the org, e.g. `qonto-private`, with access to the repo):
+**Fine-grained PAT** — create at [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens) (see in-app **Settings** for the full checklist):
 
+- **Resource owner**: the org (e.g. `qonto-private`), not your personal user
+- **Repository access**: Only select repositories → include `qonto-web` (and any other repos you review)
 - **Pull requests**: Read
 - **Contents**: Read (required — without this, GitHub omits `patch` text and diffs stay empty)
-- **Repository access**: include the target repo (e.g. `qonto-web`)
+- **Metadata**: Read (required by GitHub)
+- **Issues**: Read (recommended — home page “awaiting your review” list)
+- Authorize the token for org SSO if prompted
 
 ## Scripts
 
