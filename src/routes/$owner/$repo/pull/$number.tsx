@@ -1,4 +1,4 @@
-import { ClientOnly, Link, createFileRoute } from '@tanstack/react-router'
+import { ClientOnly, createFileRoute } from '@tanstack/react-router'
 import { fetchPullRequest } from '#/server/pr'
 import { PrLoadError } from '#/components/PrLoadError'
 import { PrReviewSurface } from '#/components/PrReviewSurface'
@@ -29,14 +29,6 @@ function PullReviewPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <nav className="flex shrink-0 items-center gap-4 border-b border-zinc-800 px-4 py-2 text-sm text-zinc-400">
-        <Link to="/" className="transition hover:text-zinc-200">
-          Home
-        </Link>
-        <Link to="/settings" className="transition hover:text-zinc-200">
-          Settings
-        </Link>
-      </nav>
       <div className="min-h-0 flex-1">
         <ClientOnly fallback={<ReviewLoading />}>
           <div className="h-full min-h-0">
