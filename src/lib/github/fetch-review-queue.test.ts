@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseRepositoryUrl } from '#/lib/github/fetch-review-queue'
+import { parseRepositoryUrl } from '#/lib/github/search'
 
 describe('parseRepositoryUrl', () => {
   it('extracts owner and repo from a GitHub API repository URL', () => {

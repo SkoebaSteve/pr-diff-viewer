@@ -10,7 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as PullsRouteImport } from './routes/pulls'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ReposIndexRouteImport } from './routes/repos/index'
+import { Route as ReposOwnerRepoRouteImport } from './routes/repos/$owner/$repo'
 import { Route as OwnerRepoPullNumberRouteImport } from './routes/$owner/$repo/pull/$number'
 
 const SettingsRoute = SettingsRouteImport.update({
@@ -18,9 +22,29 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PullsRoute = PullsRouteImport.update({
+  id: '/pulls',
+  path: '/pulls',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReposIndexRoute = ReposIndexRouteImport.update({
+  id: '/repos/',
+  path: '/repos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReposOwnerRepoRoute = ReposOwnerRepoRouteImport.update({
+  id: '/repos/$owner/$repo',
+  path: '/repos/$owner/$repo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OwnerRepoPullNumberRoute = OwnerRepoPullNumberRouteImport.update({
@@ -31,31 +55,69 @@ const OwnerRepoPullNumberRoute = OwnerRepoPullNumberRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/pulls': typeof PullsRoute
+  '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
+  '/repos/': typeof ReposIndexRoute
+  '/repos/$owner/$repo': typeof ReposOwnerRepoRoute
   '/$owner/$repo/pull/$number': typeof OwnerRepoPullNumberRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/pulls': typeof PullsRoute
+  '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
+  '/repos': typeof ReposIndexRoute
+  '/repos/$owner/$repo': typeof ReposOwnerRepoRoute
   '/$owner/$repo/pull/$number': typeof OwnerRepoPullNumberRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/pulls': typeof PullsRoute
+  '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
+  '/repos/': typeof ReposIndexRoute
+  '/repos/$owner/$repo': typeof ReposOwnerRepoRoute
   '/$owner/$repo/pull/$number': typeof OwnerRepoPullNumberRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/settings' | '/$owner/$repo/pull/$number'
+  fullPaths:
+    | '/'
+    | '/pulls'
+    | '/reviews'
+    | '/settings'
+    | '/repos/'
+    | '/repos/$owner/$repo'
+    | '/$owner/$repo/pull/$number'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/settings' | '/$owner/$repo/pull/$number'
-  id: '__root__' | '/' | '/settings' | '/$owner/$repo/pull/$number'
+  to:
+    | '/'
+    | '/pulls'
+    | '/reviews'
+    | '/settings'
+    | '/repos'
+    | '/repos/$owner/$repo'
+    | '/$owner/$repo/pull/$number'
+  id:
+    | '__root__'
+    | '/'
+    | '/pulls'
+    | '/reviews'
+    | '/settings'
+    | '/repos/'
+    | '/repos/$owner/$repo'
+    | '/$owner/$repo/pull/$number'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PullsRoute: typeof PullsRoute
+  ReviewsRoute: typeof ReviewsRoute
   SettingsRoute: typeof SettingsRoute
+  ReposIndexRoute: typeof ReposIndexRoute
+  ReposOwnerRepoRoute: typeof ReposOwnerRepoRoute
   OwnerRepoPullNumberRoute: typeof OwnerRepoPullNumberRoute
 }
 
@@ -68,11 +130,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pulls': {
+      id: '/pulls'
+      path: '/pulls'
+      fullPath: '/pulls'
+      preLoaderRoute: typeof PullsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/repos/': {
+      id: '/repos/'
+      path: '/repos'
+      fullPath: '/repos/'
+      preLoaderRoute: typeof ReposIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/repos/$owner/$repo': {
+      id: '/repos/$owner/$repo'
+      path: '/repos/$owner/$repo'
+      fullPath: '/repos/$owner/$repo'
+      preLoaderRoute: typeof ReposOwnerRepoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$owner/$repo/pull/$number': {
@@ -87,7 +177,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PullsRoute: PullsRoute,
+  ReviewsRoute: ReviewsRoute,
   SettingsRoute: SettingsRoute,
+  ReposIndexRoute: ReposIndexRoute,
+  ReposOwnerRepoRoute: ReposOwnerRepoRoute,
   OwnerRepoPullNumberRoute: OwnerRepoPullNumberRoute,
 }
 export const routeTree = rootRouteImport

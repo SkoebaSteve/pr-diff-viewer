@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { ClientOnly, Link, createFileRoute, useNavigate } from '@tanstack/react-router'
+import { AuthoredPrSection } from '#/components/AuthoredPrSection'
+import { OverviewCountCards } from '#/components/OverviewCountCards'
 import { RecentPrSection } from '#/components/RecentPrSection'
-import { ReviewQueueSection } from '#/components/ReviewQueueSection'
 import {
   parsePullRequestUrl,
   pullRequestPath,
 } from '#/lib/github/parse-pr-url'
-import { listReviewQueuePullRequests } from '#/server/home'
+import { getTabCounts } from '#/server/counts'
+import { listMyOpenPullRequests } from '#/server/pulls'
 import { getTokenStatus } from '#/server/token'
 
 export const Route = createFileRoute('/')({
@@ -16,26 +18,31 @@ export const Route = createFileRoute('/')({
     if (!tokenStatus.configured) {
       return {
         tokenStatus,
-        reviewQueue: null,
-        reviewQueueError: null,
+        tabCounts: { myPrs: null, reviews: null },
+        myPullRequests: null,
+        myPullRequestsError: null,
       }
     }
 
+    const tabCounts = await getTabCounts()
+
     try {
-      const reviewQueue = await listReviewQueuePullRequests()
+      const myPrs = await listMyOpenPullRequests()
       return {
         tokenStatus,
-        reviewQueue,
-        reviewQueueError: null,
+        tabCounts,
+        myPullRequests: myPrs.items,
+        myPullRequestsError: null,
       }
     } catch (error) {
       return {
         tokenStatus,
-        reviewQueue: [],
-        reviewQueueError:
+        tabCounts,
+        myPullRequests: [],
+        myPullRequestsError:
           error instanceof Error
             ? error.message
-            : 'Failed to load pull requests awaiting your review.',
+            : 'Failed to load your open pull requests.',
       }
     }
   },
@@ -44,7 +51,8 @@ export const Route = createFileRoute('/')({
 
 function HomePage() {
   const navigate = useNavigate()
-  const { tokenStatus, reviewQueue, reviewQueueError } = Route.useLoaderData()
+  const { tokenStatus, tabCounts, myPullRequests, myPullRequestsError } =
+    Route.useLoaderData()
   const [prInput, setPrInput] = useState('')
   const [error, setError] = useState<string | null>(null)
 
@@ -62,12 +70,11 @@ function HomePage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-3xl flex-col px-6 py-12">
+    <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-3xl flex-col px-6 py-8">
       <div className="space-y-3">
-        <h1 className="text-3xl font-semibold text-zinc-50">PR Diff Viewer</h1>
-        <p className="text-zinc-400">
-          Review GitHub pull request diffs with a fast virtualized diff surface
-          and changed-files navigation.
+        <h1 className="text-2xl font-semibold text-zinc-50">Overview</h1>
+        <p className="text-sm text-zinc-400">
+          Your pull requests, review queue, and recently opened reviews.
         </p>
       </div>
 
@@ -77,8 +84,17 @@ function HomePage() {
           <Link to="/settings" className="underline">
             Settings
           </Link>{' '}
-          before opening private pull requests or loading your review queue.
+          before opening private pull requests or loading your queues.
         </p>
+      ) : null}
+
+      {tokenStatus.configured ? (
+        <div className="mt-6">
+          <OverviewCountCards
+            myPrsCount={tabCounts.myPrs}
+            reviewsCount={tabCounts.reviews}
+          />
+        </div>
       ) : null}
 
       <form className="mt-8 space-y-4" onSubmit={handleSubmit}>
@@ -109,10 +125,11 @@ function HomePage() {
       </form>
 
       <div className="mt-10 space-y-10">
-        {tokenStatus.configured && reviewQueue != null ? (
-          <ReviewQueueSection
-            pullRequests={reviewQueue}
-            errorMessage={reviewQueueError}
+        {tokenStatus.configured && myPullRequests != null ? (
+          <AuthoredPrSection
+            pullRequests={myPullRequests}
+            errorMessage={myPullRequestsError}
+            limit={10}
           />
         ) : null}
 
